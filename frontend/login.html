@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — TechSupply Hub</title>
+  <meta name="description" content="Sign in to TechSupply Hub B2B hardware procurement platform.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .demo-users {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px dashed var(--border-dark);
+      border-radius: var(--radius-md);
+    }
+    .demo-users h4 {
+      margin-bottom: 12px;
+      font-size: 0.857rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .demo-btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .demo-btn {
+      padding: 8px 4px;
+      font-size: 0.786rem;
+      font-weight: 600;
+      border: 1px solid var(--border-dark);
+      background: #fff;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .demo-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #F0F7FF;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left panel (branded marketing) -->
+    <div class="auth-left">
+      <div>
+        <a href="index.html" class="logo" style="color: #fff; font-size: 2rem; margin-bottom: 24px;">Tech<span>Supply</span> Hub</a>
+        <h2>Enterprise Procurement, Simplified.</h2>
+        <p>Join India's leading B2B hardware marketplace. Secure RFQ comparisons, bulk order tracking, automated GST invoicing, and real-time vendor chat.</p>
+        
+        <div style="margin-top: 48px; border-left: 3px solid var(--accent); padding-left: 20px;">
+          <p style="font-style: italic; color: #CBD5E1; font-size: 0.929rem;">"TechSupply Hub cut our hardware sourcing cycle by 60%. We now manage 40+ active suppliers on a single screen."</p>
+          <div style="margin-top: 8px; font-size: 0.857rem; font-weight: 600; color: #fff;">— IT Sourcing Manager, Tata Consultancy Services</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel (form) -->
+    <div class="auth-right">
+      <div class="auth-form">
+        <h2>Sign In</h2>
+        <p class="subtitle">Enter your enterprise credentials to access your dashboard.</p>
+        
+        <form id="loginForm" action="dashboard.html" method="GET">
+          <div class="form-group">
+            <label class="form-label" for="email">Work Email</label>
+            <input type="email" id="email" class="form-input" placeholder="name@company.com" required value="procurement@infosys.com">
+          </div>
+          
+          <div class="form-group">
+            <div class="flex justify-between items-center" style="margin-bottom: 6px;">
+              <label class="form-label" for="password" style="margin-bottom: 0;">Password</label>
+              <a href="#" class="text-xs" style="color: var(--primary); font-weight: 500;">Forgot Password?</a>
+            </div>
+            <input type="password" id="password" class="form-input" placeholder="••••••••" required value="••••••••">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="roleSelect">Dashboard View Role</label>
+            <select id="roleSelect" name="role" class="form-select">
+              <option value="buyer">Buyer (Procurement Team)</option>
+              <option value="supplier">Supplier (Distributor/Vendor)</option>
+              <option value="admin">System Admin</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top: 20px;">
+            <label class="form-checkbox">
+              <input type="checkbox" checked>
+              <span class="text-sm text-secondary">Keep me signed in for 30 days</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full" style="margin-top: 12px; height: 44px;">Sign In to Platform</button>
+        </form>
+
+        <div class="divider">or quick login as demo user</div>
+
+        <!-- Quick Access for Reviewer -->
+        <div class="demo-users">
+          <h4>Select Demo Profile</h4>
+          <div class="demo-btn-group">
+            <button class="demo-btn" onclick="setDemoUser('buyer', 'procurement@infosys.com')">Buyer</button>
+            <button class="demo-btn" onclick="setDemoUser('supplier', 'sales@compuparts.in')">Supplier</button>
+            <button class="demo-btn" onclick="setDemoUser('admin', 'admin@techsupplyhub.com')">Admin</button>
+          </div>
+        </div>
+
+        <p class="text-center text-sm" style="margin-top: 32px; color: var(--text-muted);">
+          Don't have an enterprise account? <a href="#" style="font-weight: 600;">Register Organization</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setDemoUser(role, email) {
+      document.getElementById('email').value = email;
+      document.getElementById('roleSelect').value = role;
+      
+      // Store in localStorage so dashboard can pick up the active view
+      localStorage.setItem('userRole', role);
+      localStorage.setItem('userEmail', email);
+
+      // Submit immediately
+      document.getElementById('loginForm').submit();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      const role = document.getElementById('roleSelect').value;
+      const email = document.getElementById('email').value;
+      localStorage.setItem('userRole', role);
+      localStorage.setItem('userEmail', email);
+    });
+  </script>
+</body>
+</html>

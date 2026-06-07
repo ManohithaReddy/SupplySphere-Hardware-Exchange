@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create RFQ — TechSupply Hub</title>
+  <meta name="description" content="Submit a Request for Quote (RFQ) to verified distributors on TechSupply Hub.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .step-content {
+      display: none;
+    }
+    .step-content.active {
+      display: block;
+    }
+    .form-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex items-center justify-between">
+      <span>India's Leading B2B Hardware Procurement Platform</span>
+      <div>
+        <a href="dashboard.html">Go to Dashboard</a>
+        <a href="products.html">Back to Products</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Tech<span>Supply</span> Hub</a>
+      <div class="nav-links">
+        <a href="products.html">Products</a>
+        <a href="rfq-management.html" class="active">RFQs</a>
+        <a href="orders.html">Orders</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <a href="rfq-create.html" class="btn btn-accent btn-sm">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="rfq-management.html">RFQs</a> / <span>Create RFQ</span>
+      </div>
+      <h1 class="page-title">Submit Request For Quote (RFQ)</h1>
+      <p class="text-muted" style="margin-top: 4px;">Fill in details to receive competitive, side-by-side bids from verified vendors.</p>
+    </div>
+  </header>
+
+  <!-- Main Multi-Step Form -->
+  <div class="container" style="max-width: 800px; margin-bottom: 64px;">
+    <!-- Stepper Navigation -->
+    <div class="stepper">
+      <div class="stepper-item active" id="step1Header">
+        <div class="stepper-num">1</div>
+        <span>Product Details</span>
+      </div>
+      <div class="stepper-line" id="step1Line"></div>
+      
+      <div class="stepper-item" id="step2Header">
+        <div class="stepper-num">2</div>
+        <span>Target Sourcing Terms</span>
+      </div>
+      <div class="stepper-line" id="step2Line"></div>
+      
+      <div class="stepper-item" id="step3Header">
+        <div class="stepper-num">3</div>
+        <span>Logistics &amp; Delivery</span>
+      </div>
+    </div>
+
+    <!-- Sourcing Form -->
+    <div class="card card-padded">
+      <form id="rfqForm">
+        
+        <!-- STEP 1: Product Details -->
+        <div class="step-content active" id="step1Body">
+          <h3 style="margin-bottom: 20px;">Step 1: Product Specifications</h3>
+          
+          <div class="form-group">
+            <label class="form-label" for="productSearch">Product Name / Sourcing Item</label>
+            <input type="text" id="productSearch" class="form-input" placeholder="e.g. Intel Core i9-14900K, Samsung 990 PRO" value="Intel Core i9-14900K Desktop Processor" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="categorySelect">Component Category</label>
+            <select id="categorySelect" class="form-select" required>
+              <option value="processors" selected>Processors / CPUs</option>
+              <option value="ram">RAM / Memory Modules</option>
+              <option value="ssd">SSDs &amp; Storage</option>
+              <option value="gpu">Graphics Cards</option>
+              <option value="networking">Networking Equipment</option>
+              <option value="motherboards">Motherboards</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="sourcingQty">Quantity Needed (Units)</label>
+              <input type="number" id="sourcingQty" class="form-input" placeholder="Min 10" value="100" min="10" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="packagingType">Preferred Sourcing Unit</label>
+              <select id="packagingType" class="form-select">
+                <option value="retail">Retail Pack (Boxed)</option>
+                <option value="tray" selected>Tray Pack (Tray/OEM Bulk)</option>
+                <option value="distributor">Any Packaging</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Pricing and Technical Specs -->
+        <div class="step-content" id="step2Body">
+          <h3 style="margin-bottom: 20px;">Step 2: Pricing &amp; Technical Requirements</h3>
+          
+          <div class="form-group">
+            <label class="form-label" for="targetUnitPrice">Target Price Per Unit (INR)</label>
+            <input type="number" id="targetUnitPrice" class="form-input" placeholder="e.g. 45000" value="44000" required>
+            <span class="text-xs text-muted">Excludes GST. Enter realistic pricing for standard distributor bidding response.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="techDetails">Technical Specs Details</label>
+            <textarea id="techDetails" class="form-textarea" placeholder="Provide necessary technical details e.g., LGA1700 Socket, DDR5-5600 memory compatibility, standard retail boxes with CPU cooler, etc." required>Required LGA1700 Socket compatibility, DDR5 support, tray packaging, and 3-year manufacturer warranty. Standard batch, brand new.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="paymentTerms">Preferred Payment Terms</label>
+            <select id="paymentTerms" class="form-select">
+              <option value="net15">Net 15 Days (Standard)</option>
+              <option value="net30" selected>Net 30 Days (Preferred B2B)</option>
+              <option value="net45">Net 45 Days</option>
+              <option value="lc">Letter of Credit (LC)</option>
+              <option value="advance">100% Advance Payment</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- STEP 3: Delivery Logistics & Shipping -->
+        <div class="step-content" id="step3Body">
+          <h3 style="margin-bottom: 20px;">Step 3: Delivery Logistics &amp; Shipping</h3>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="deliveryDeadline">Required Delivery Date</label>
+              <input type="date" id="deliveryDeadline" class="form-input" value="2026-06-25" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fobTerms">Preferred FOB Sourcing Rule</label>
+              <select id="fobTerms" class="form-select">
+                <option value="ddp" selected>Delivered Duty Paid (DDP) — Recommended</option>
+                <option value="exw">Ex-Works (EXW)</option>
+                <option value="fca">Free Carrier (FCA)</option>
+                <option value="fob">Free On Board (FOB)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="shippingAddress">Full Sourcing Shipping Address</label>
+            <textarea id="shippingAddress" class="form-textarea" placeholder="Provide corporate warehouse shipping address..." required>Infosys Technologies Ltd. Warehouse B2, Electronic City, Phase 1, Bengaluru, Karnataka - 560100</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="companyGst">Corporate GSTIN (For Input Tax Credit)</label>
+            <input type="text" id="companyGst" class="form-input" placeholder="e.g. 29AAACI1234Q1Z5" value="29AAACI9876D1ZS" required>
+          </div>
+        </div>
+
+        <!-- Stepper Control Action buttons -->
+        <div class="form-footer-nav">
+          <button type="button" id="prevBtn" class="btn btn-outline" style="visibility: hidden;">&larr; Back Step</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Proceed Next &rarr;</button>
+          <button type="submit" id="submitBtn" class="btn btn-success hidden">Submit Sourcing RFQ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" style="position:fixed; bottom:24px; right:24px; background:var(--success); color:#fff; padding:12px 24px; border-radius:var(--radius); box-shadow:var(--shadow-lg); font-weight:600; display:none; z-index:1000;">
+    ✅ Sourcing RFQ Submitted! Active distributors will be alerted.
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p>© 2026 TechSupply Hub. All rights reserved. GSTIN: 27AABCT1234F1Z5 | CIN: U72200MH2019PTC123456</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentStep = 1;
+      
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      const rfqForm = document.getElementById('rfqForm');
+      const toast = document.getElementById('toast');
+
+      const steps = {
+        1: { body: document.getElementById('step1Body'), header: document.getElementById('step1Header'), line: document.getElementById('step1Line') },
+        2: { body: document.getElementById('step2Body'), header: document.getElementById('step2Header'), line: document.getElementById('step2Line') },
+        3: { body: document.getElementById('step3Body'), header: document.getElementById('step3Header') }
+      };
+
+      nextBtn.addEventListener('click', () => {
+        if(currentStep === 1) {
+          // Move 1 -> 2
+          steps[1].body.classList.remove('active');
+          steps[2].body.classList.add('active');
+          
+          steps[1].header.classList.remove('active');
+          steps[1].header.classList.add('completed');
+          steps[1].line.classList.add('completed');
+          steps[2].header.classList.add('active');
+          
+          prevBtn.style.visibility = 'visible';
+          currentStep = 2;
+        } else if (currentStep === 2) {
+          // Move 2 -> 3
+          steps[2].body.classList.remove('active');
+          steps[3].body.classList.add('active');
+          
+          steps[2].header.classList.remove('active');
+          steps[2].header.classList.add('completed');
+          steps[2].line.classList.add('completed');
+          steps[3].header.classList.add('active');
+          
+          nextBtn.classList.add('hidden');
+          submitBtn.classList.remove('hidden');
+          currentStep = 3;
+        }
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if(currentStep === 3) {
+          // Move 3 -> 2
+          steps[3].body.classList.remove('active');
+          steps[2].body.classList.add('active');
+          
+          steps[3].header.classList.remove('active');
+          steps[2].header.classList.remove('completed');
+          steps[2].header.classList.add('active');
+          steps[2].line.classList.remove('completed');
+          
+          nextBtn.classList.remove('hidden');
+          submitBtn.classList.add('hidden');
+          currentStep = 2;
+        } else if (currentStep === 2) {
+          // Move 2 -> 1
+          steps[2].body.classList.remove('active');
+          steps[1].body.classList.add('active');
+          
+          steps[2].header.classList.remove('active');
+          steps[1].header.classList.remove('completed');
+          steps[1].header.classList.add('active');
+          steps[1].line.classList.remove('completed');
+          
+          prevBtn.style.visibility = 'hidden';
+          currentStep = 1;
+        }
+      });
+
+      // Submit RFQ Form
+      rfqForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Success notification
+        toast.style.display = 'block';
+        
+        setTimeout(() => {
+          window.location.href = 'rfq-management.html';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

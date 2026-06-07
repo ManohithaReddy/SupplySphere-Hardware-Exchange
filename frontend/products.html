@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Hardware Catalog — TechSupply Hub</title>
+  <meta name="description" content="Browse and search verified computer hardware for bulk corporate sourcing.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex items-center justify-between">
+      <span>India's Leading B2B Hardware Procurement Platform</span>
+      <div>
+        <a href="dashboard.html">Go to Dashboard</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Tech<span>Supply</span> Hub</a>
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search processors, RAM, enterprise storage...">
+      </div>
+      <div class="nav-links">
+        <a href="products.html" class="active">Products</a>
+        <a href="rfq-management.html">RFQs</a>
+        <a href="orders.html">Orders</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <a href="rfq-create.html" class="btn btn-accent btn-sm">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Products</span>
+      </div>
+      <h1 class="page-title">Enterprise Hardware Catalog</h1>
+      <p class="text-muted" style="margin-top: 4px;">Sourced from 2,400+ verified Indian distributors and manufacturers.</p>
+    </div>
+  </header>
+
+  <!-- Product Listing Layout -->
+  <div class="container" style="margin-bottom: 48px;">
+    <div class="sidebar-layout">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar-filters">
+        <div class="card card-padded">
+          <h3 style="margin-bottom: 16px;">Filter Options</h3>
+          
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Category</div>
+            <label class="filter-option">
+              <input type="checkbox" checked> <span>Processors / CPUs</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" checked> <span>RAM / Memory</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" checked> <span>SSDs &amp; Storage</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>Graphics Cards</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>Networking Devices</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>Motherboards</span>
+            </label>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Price Range (INR)</div>
+            <div class="price-range" style="margin-bottom: 8px;">
+              <input type="number" placeholder="Min" value="5000">
+              <span class="text-muted">to</span>
+              <input type="number" placeholder="Max" value="200000">
+            </div>
+            <button class="btn btn-outline btn-sm w-full">Apply Price</button>
+          </div>
+
+          <!-- Minimum Order Quantity Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Bulk MOQ Limits</div>
+            <label class="filter-option">
+              <input type="checkbox"> <span>MOQ &le; 5 units</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" checked> <span>MOQ &le; 20 units</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>MOQ &ge; 50 units</span>
+            </label>
+          </div>
+
+          <!-- Brands -->
+          <div class="filter-group">
+            <div class="filter-group-title">Top Brands</div>
+            <label class="filter-option">
+              <input type="checkbox" checked> <span>Intel Corp.</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" checked> <span>Samsung</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>AMD</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>NVIDIA</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>Corsair</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox"> <span>Cisco</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary w-full" style="margin-top: 12px;">Clear All Filters</button>
+        </div>
+      </aside>
+
+      <!-- Main Catalog Results -->
+      <main class="main-content">
+        <div class="flex justify-between items-center" style="margin-bottom: 20px;">
+          <div class="text-secondary font-medium"><span style="color:var(--text-primary); font-weight:700;">8</span> hardware items match filters</div>
+          <div class="flex items-center gap-8">
+            <span class="text-xs text-muted">Sort By:</span>
+            <select class="form-select" style="padding: 4px 8px; width: auto; font-size: 0.857rem;">
+              <option>Popularity (Default)</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>MOQ: Low to High</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="grid-3">
+          <!-- CPU i9 -->
+          <div class="product-card">
+            <div class="product-card-img">
+              <span class="product-badge badge badge-success">In Stock</span>
+              ⚡
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">Intel Core i9-14900K Desktop Processor</div>
+              <div class="product-card-brand">Intel Corporation</div>
+              <div class="product-card-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(342)</span>
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-price">₹48,990</span>
+                <span class="product-card-moq">MOQ: 10 units</span>
+              </div>
+              <div class="product-card-footer">
+                <a href="rfq-create.html" class="btn btn-primary">Get Quote</a>
+                <a href="product-detail.html" class="btn btn-outline">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Samsung SSD -->
+          <div class="product-card">
+            <div class="product-card-img">
+              <span class="product-badge badge badge-success">In Stock</span>
+              💾
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">Samsung 990 PRO 2TB NVMe M.2 SSD</div>
+              <div class="product-card-brand">Samsung Electronics</div>
+              <div class="product-card-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(567)</span>
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-price">₹16,200</span>
+                <span class="product-card-moq">MOQ: 20 units</span>
+              </div>
+              <div class="product-card-footer">
+                <a href="rfq-create.html" class="btn btn-primary">Get Quote</a>
+                <a href="product-detail.html" class="btn btn-outline">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corsair RAM -->
+          <div class="product-card">
+            <div class="product-card-img">
+              <span class="product-badge badge badge-success">In Stock</span>
+              🧩
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">Corsair Vengeance DDR5 32GB (2x16GB) 5600MHz</div>
+              <div class="product-card-brand">Corsair</div>
+              <div class="product-card-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-count">(218)</span>
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-price">₹9,450</span>
+                <span class="product-card-moq">MOQ: 25 units</span>
+              </div>
+              <div class="product-card-footer">
+                <a href="rfq-create.html" class="btn btn-primary">Get Quote</a>
+                <a href="product-detail.html" class="btn btn-outline">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- NVIDIA 4090 -->
+          <div class="product-card">
+            <div class="product-card-img">
+              <span class="product-badge badge badge-success">In Stock</span>
+              🎮
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">NVIDIA GeForce RTX 4090 24GB Founders Edition</div>
+              <div class="product-card-brand">NVIDIA</div>
+              <div class="product-card-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(189)</span>
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-price">₹1,72,000</span>
+                <span class="product-card-moq">MOQ: 5 units</span>
+              </div>
+              <div class="product-card-footer">
+                <a href="rfq-create.html" class="btn btn-primary">Get Quote</a>
+                <a href="product-detail.html" class="btn btn-outline">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cisco Router -->
+          <div class="product-card">
+            <div class="product-card-img">
+              <span class="product-badge badge badge-warning">Low Stock</span>
+              🌐
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">Cisco Catalyst 9300 48-Port PoE Switch</div>
+              <div class="product-card-brand">Cisco Systems</div>
+              <div class="product-card-rating">
+                <span class="stars">★★★★☆</span>
+                <span class="rating-count">(94)</span>
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-price">₹3,45,000</span>
+                <span class="product-card-moq">MOQ: 2 units</span>
+              </div>
+              <div class="product-card-footer">
+                <a href="rfq-create.html" class="btn btn-primary">Get Quote</a>
+                <a href="product-detail.html" class="btn btn-outline">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- AMD CPU -->
+          <div class="product-card">
+            <div class="product-card-img">
+              <span class="product-badge badge badge-success">In Stock</span>
+              ⚡
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-title">AMD Ryzen 9 7950X Desktop Processor</div>
+              <div class="product-card-brand">AMD</div>
+              <div class="product-card-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">(153)</span>
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-price">₹52,400</span>
+                <span class="product-card-moq">MOQ: 10 units</span>
+              </div>
+              <div class="product-card-footer">
+                <a href="rfq-create.html" class="btn btn-primary">Get Quote</a>
+                <a href="product-detail.html" class="btn btn-outline">Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn">Next &rarr;</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p>© 2026 TechSupply Hub. All rights reserved. GSTIN: 27AABCT1234F1Z5 | CIN: U72200MH2019PTC123456</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

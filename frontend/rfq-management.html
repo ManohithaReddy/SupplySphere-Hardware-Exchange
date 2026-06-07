@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFQ Sourcing Board — TechSupply Hub</title>
+  <meta name="description" content="Manage and bid on hardware procurement Requests for Quotes (RFQs).">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .rfq-search-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex items-center justify-between">
+      <span>India's Leading B2B Hardware Procurement Platform</span>
+      <div class="flex items-center gap-16">
+        <span id="roleLabel" class="badge badge-primary">Buyer Mode</span>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Tech<span>Supply</span> Hub</a>
+      <div class="nav-links">
+        <a href="products.html">Products</a>
+        <a href="rfq-management.html" class="active">RFQs</a>
+        <a href="orders.html">Orders</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <a href="rfq-create.html" class="btn btn-accent btn-sm">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>RFQ Board</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="page-title">Sourcing RFQ Management</h1>
+          <p class="text-muted" style="margin-top: 4px;">Track RFQ statuses, incoming bids, supplier pricing proposals, and close procurement contracts.</p>
+        </div>
+        <a href="rfq-create.html" id="createRfqBtnTop" class="btn btn-primary">Create New RFQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- RFQ Board Layout -->
+  <div class="container" style="margin-bottom: 64px;">
+    <!-- Sourcing Role Tabs -->
+    <div class="tabs" style="margin-bottom: 20px;">
+      <div class="tab active" id="buyerRfqTab">Purchaser Hub (My RFQs)</div>
+      <div class="tab" id="supplierRfqTab">Supplier Hub (Marketplace RFQs)</div>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="rfq-search-row">
+      <div class="nav-search" style="flex: 1; max-width: 400px; position:relative;">
+        <span class="search-icon" style="left:12px;">🔍</span>
+        <input type="text" placeholder="Filter RFQs by ID, product, specs..." style="padding-left: 36px; background:#fff;">
+      </div>
+      <div class="flex gap-8">
+        <select class="form-select" style="width: auto;">
+          <option value="all">All Statuses</option>
+          <option value="pending">UNDER_REVIEW (Pending Bids)</option>
+          <option value="quoted">QUOTED (Bids Received)</option>
+          <option value="closed">CLOSED</option>
+          <option value="cancelled">CANCELLED</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- RFQ List Table -->
+    <div class="card">
+      <div class="table-wrapper">
+        <table id="rfqTable">
+          <thead>
+            <tr id="tableHeader">
+              <th>RFQ ID</th>
+              <th>Product Sourced</th>
+              <th>Quantity</th>
+              <th>Created Date</th>
+              <th>Bids Recv</th>
+              <th>Target Price</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Populated via Javascript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p>© 2026 TechSupply Hub. All rights reserved. GSTIN: 27AABCT1234F1Z5 | CIN: U72200MH2019PTC123456</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buyerTab = document.getElementById('buyerRfqTab');
+      const supplierTab = document.getElementById('supplierRfqTab');
+      const tableBody = document.getElementById('tableBody');
+      const tableHeader = document.getElementById('tableHeader');
+      const roleLabel = document.getElementById('roleLabel');
+      const createRfqBtnTop = document.getElementById('createRfqBtnTop');
+
+      // Shared dataset
+      const buyerRfqs = [
+        { id: 'RFQ-2026-001', product: 'NVIDIA GeForce RTX 4090 24GB', qty: '50 units', date: '01-Jun-2026', bids: 8, target: '₹1,65,000', status: 'CLOSED', badge: 'badge-gray' },
+        { id: 'RFQ-2026-002', product: 'AMD Ryzen 9 7950X Processor', qty: '120 units', date: '03-Jun-2026', bids: 5, target: '₹48,000', status: 'QUOTED', badge: 'badge-success' },
+        { id: 'RFQ-2026-004', product: 'Intel Core i9-14900K Desktop CPU', qty: '100 units', date: '05-Jun-2026', bids: 6, target: '₹45,000', status: 'UNDER_REVIEW', badge: 'badge-warning' },
+        { id: 'RFQ-2026-005', product: 'Samsung 990 PRO 2TB NVMe SSD', qty: '250 units', date: '07-Jun-2026', bids: 4, target: '₹15,000', status: 'UNDER_REVIEW', badge: 'badge-warning' }
+      ];
+
+      const marketplaceRfqs = [
+        { id: 'RFQ-2026-004', company: 'Infosys Procurement', product: 'Intel Core i9-14900K Desktop CPU', qty: '100 units', date: '05-Jun-2026', target: '₹45,000', status: 'OPEN', yourBid: '₹47,200', bidStatus: 'PENDING', badge: 'badge-warning' },
+        { id: 'RFQ-2026-005', company: 'VIT Sourcing Office', product: 'Samsung 990 PRO 2TB NVMe SSD', qty: '250 units', date: '07-Jun-2026', target: '₹15,000', status: 'OPEN', yourBid: '₹14,990', bidStatus: 'PENDING', badge: 'badge-warning' },
+        { id: 'RFQ-2026-006', company: 'Wipro Hardware Hub', product: 'Corsair Vengeance DDR5 32GB RAM', qty: '500 units', date: '07-Jun-2026', target: '₹9,000', status: 'OPEN', yourBid: 'None', bidStatus: 'UNSUBMITTED', badge: 'badge-primary' }
+      ];
+
+      // Auto load role preference if user role is supplier
+      let currentView = localStorage.getItem('userRole') === 'supplier' ? 'supplier' : 'buyer';
+      
+      if(currentView === 'supplier') {
+        activateSupplierTab();
+      } else {
+        activateBuyerTab();
+      }
+
+      buyerTab.addEventListener('click', activateBuyerTab);
+      supplierTab.addEventListener('click', activateSupplierTab);
+
+      function activateBuyerTab() {
+        buyerTab.classList.add('active');
+        supplierTab.classList.remove('active');
+        roleLabel.className = 'badge badge-primary';
+        roleLabel.textContent = 'Buyer Mode';
+        createRfqBtnTop.classList.remove('hidden');
+        renderBuyerTable();
+      }
+
+      function activateSupplierTab() {
+        buyerTab.classList.remove('active');
+        supplierTab.classList.add('active');
+        roleLabel.className = 'badge badge-success';
+        roleLabel.textContent = 'Supplier Mode';
+        createRfqBtnTop.classList.add('hidden');
+        renderSupplierTable();
+      }
+
+      function renderBuyerTable() {
+        tableHeader.innerHTML = `
+          <th>RFQ ID</th>
+          <th>Product Sourced</th>
+          <th>Quantity</th>
+          <th>Created Date</th>
+          <th>Bids Recv</th>
+          <th>Target Price</th>
+          <th>Status</th>
+          <th>Action</th>
+        `;
+        
+        tableBody.innerHTML = buyerRfqs.map(rfq => `
+          <tr>
+            <td class="font-bold">${rfq.id}</td>
+            <td class="font-medium">${rfq.product}</td>
+            <td>${rfq.qty}</td>
+            <td>${rfq.date}</td>
+            <td><span class="badge badge-primary font-semibold">${rfq.bids} quotes</span></td>
+            <td>${rfq.target}</td>
+            <td><span class="badge ${rfq.badge}">${rfq.status}</span></td>
+            <td><a href="rfq-detail.html?id=${rfq.id}" class="btn btn-outline btn-sm">View &amp; Compare</a></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderSupplierTable() {
+        tableHeader.innerHTML = `
+          <th>RFQ ID</th>
+          <th>Client Sourcing Org</th>
+          <th>Product Requested</th>
+          <th>Qty Required</th>
+          <th>Target Unit Cost</th>
+          <th>Your Bid Price</th>
+          <th>Bid Sourcing Status</th>
+          <th>Action</th>
+        `;
+
+        tableBody.innerHTML = marketplaceRfqs.map(rfq => `
+          <tr>
+            <td class="font-bold">${rfq.id}</td>
+            <td>${rfq.company}</td>
+            <td class="font-medium">${rfq.product}</td>
+            <td>${rfq.qty}</td>
+            <td>${rfq.target}</td>
+            <td class="font-semibold">${rfq.yourBid}</td>
+            <td><span class="badge ${rfq.badge}">${rfq.bidStatus}</span></td>
+            <td>
+              ${rfq.bidStatus === 'UNSUBMITTED' 
+                ? `<button class="btn btn-primary btn-sm" onclick="submitMockBid('${rfq.id}')">Submit Quote</button>` 
+                : `<a href="negotiation-chat.html" class="btn btn-outline btn-sm">Enter Chat</a>`
+              }
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+
+    function submitMockBid(rfqId) {
+      const bidAmt = prompt('Enter your unit bid price (INR) for ' + rfqId + ':', '44800');
+      if (bidAmt) {
+        alert('Bid of ₹' + parseFloat(bidAmt).toLocaleString('en-IN') + ' per unit submitted successfully for ' + rfqId + '!');
+        window.location.reload();
+      }
+    }
+  </script>
+</body>
+</html>

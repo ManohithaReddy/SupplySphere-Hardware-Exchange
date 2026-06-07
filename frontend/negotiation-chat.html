@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Negotiation Center — TechSupply Hub</title>
+  <meta name="description" content="Simulate real-time STOMP-based WebSocket procurement negotiations between buyers and suppliers.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .chat-card {
+      height: 600px;
+      margin-bottom: 48px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex items-center justify-between">
+      <span>India's Leading B2B Hardware Procurement Platform</span>
+      <div class="flex items-center gap-16">
+        <span id="socketStatus" class="badge badge-success">🔌 STOMP CONNECTED</span>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Tech<span>Supply</span> Hub</a>
+      <div class="nav-links">
+        <a href="products.html">Products</a>
+        <a href="rfq-management.html" class="active">RFQs</a>
+        <a href="orders.html">Orders</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <a href="rfq-create.html" class="btn btn-accent btn-sm">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header" style="margin-bottom: 20px;">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="rfq-management.html">RFQs</a> / <span>Negotiation Channel</span>
+      </div>
+      <h1 class="page-title">RFQ Negotiation Room</h1>
+      <p class="text-muted" style="margin-top: 4px;">Simulating real-time WebSocket STOMP messaging for specific RFQ terms, logistics adjustments, and pricing bids.</p>
+    </div>
+  </header>
+
+  <!-- Negotiation Chat Console -->
+  <div class="container">
+    <div class="chat-container chat-card">
+      <!-- Threads Sidebar -->
+      <aside class="chat-sidebar">
+        <div class="chat-sidebar-header">Negotiation Threads</div>
+        <div class="chat-contact active" onclick="switchThread('CompuParts India', 'RFQ-2026-004', 'Intel Core i9-14900K')">
+          <div class="supplier-avatar" style="width:40px; height:40px; font-size:0.857rem;">CP</div>
+          <div>
+            <div class="font-bold text-sm" style="color:var(--text-primary);">CompuParts India</div>
+            <div class="text-xs text-muted">RFQ-2026-004</div>
+            <div class="text-xs font-semibold" style="color:var(--success); margin-top:2px;">Online</div>
+          </div>
+        </div>
+        <div class="chat-contact" onclick="switchThread('MicroHard Tech', 'RFQ-2026-004', 'Intel Core i9-14900K')">
+          <div class="supplier-avatar" style="width:40px; height:40px; font-size:0.857rem;">MH</div>
+          <div>
+            <div class="font-bold text-sm" style="color:var(--text-primary);">MicroHard Tech</div>
+            <div class="text-xs text-muted">RFQ-2026-004</div>
+            <div class="text-xs text-muted" style="margin-top:2px;">Last message 4h ago</div>
+          </div>
+        </div>
+        <div class="chat-contact" onclick="switchThread('TechWave Co.', 'RFQ-2026-004', 'Intel Core i9-14900K')">
+          <div class="supplier-avatar" style="width:40px; height:40px; font-size:0.857rem;">TW</div>
+          <div>
+            <div class="font-bold text-sm" style="color:var(--text-primary);">TechWave Co.</div>
+            <div class="text-xs text-muted">RFQ-2026-004</div>
+            <div class="text-xs text-muted" style="margin-top:2px;">Offline</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Chat Main Column -->
+      <section class="chat-main">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div>
+            <h3 style="margin:0;" id="chattingWithTitle">CompuParts India Pvt. Ltd.</h3>
+            <span class="text-xs text-muted" id="chattingAboutTitle">Active negotiation on RFQ-2026-004 (Intel CPU)</span>
+          </div>
+          <div class="flex items-center gap-8">
+            <span id="indicatorPulse" style="width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block;"></span>
+            <span class="text-xs text-muted font-medium">STOMP Session Active</span>
+          </div>
+        </div>
+
+        <!-- Chat Messages Panel -->
+        <div class="chat-messages" id="chatMessagesArea">
+          <div class="chat-bubble received">
+            Hello, thanks for inviting us to submit a bid on RFQ-2026-004. We've quoted ₹43,500 per unit for 100 CPUs.
+            <div class="chat-time">10:45 AM</div>
+          </div>
+          <div class="chat-bubble sent">
+            Hi, thank you for your bid. Our target was ₹44,000, but we want to know if you can offer Net 45 payment terms instead of Net 30 for this bulk quantity.
+            <div class="chat-time">10:52 AM</div>
+          </div>
+          <div class="chat-bubble received">
+            For 100 units, Net 30 is our maximum standard credit limit. However, we could extend to Net 45 if we can adjust the unit price slightly to ₹43,800.
+            <div class="chat-time">11:05 AM</div>
+          </div>
+        </div>
+
+        <!-- Chat Input Form Area -->
+        <div class="chat-input-area">
+          <input type="text" id="chatInputField" placeholder="Type a message or proposal to supplier...">
+          <button class="btn btn-primary" id="sendMessageBtn">Send Bid</button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Sourcing Spec Sheet & Counter Bid Tool -->
+      <aside class="chat-detail-panel">
+        <h3 style="margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">RFQ Summary</h3>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:0.857rem; margin-bottom: 24px;">
+          <div>
+            <span class="text-muted block text-xs">RFQ Reference ID</span>
+            <span class="font-bold text-secondary block" id="panelRfqId">RFQ-2026-004</span>
+          </div>
+          <div>
+            <span class="text-muted block text-xs">Product Details</span>
+            <span class="font-semibold text-secondary block" id="panelRfqProduct">Intel Core i9-14900K Desktop CPU</span>
+          </div>
+          <div>
+            <span class="text-muted block text-xs">Target Quantity</span>
+            <span class="font-semibold text-secondary block">100 units</span>
+          </div>
+          <div>
+            <span class="text-muted block text-xs">Original Supplier Proposal</span>
+            <span class="font-bold block" style="color:var(--primary)">₹43,500 / unit</span>
+          </div>
+        </div>
+
+        <!-- Sourcing Offer Tool -->
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); padding:16px;">
+          <h4 style="margin-bottom: 8px;">Counter Offer Tool</h4>
+          <p class="text-xs text-muted" style="margin-bottom: 12px;">Propose custom pricing directly in the chat stream.</p>
+          
+          <div class="form-group">
+            <label class="form-label text-xs" for="offerPrice">Target Offer Price (INR)</label>
+            <input type="number" id="offerPrice" class="form-input" value="43200" style="padding: 6px 10px; font-size:0.857rem;">
+          </div>
+          
+          <button class="btn btn-accent btn-sm w-full" id="proposeOfferBtn" style="font-weight:700;">Submit Offer to Chat</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p>© 2026 TechSupply Hub. All rights reserved. GSTIN: 27AABCT1234F1Z5 | CIN: U72200MH2019PTC123456</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const chatMessagesArea = document.getElementById('chatMessagesArea');
+    const chatInputField = document.getElementById('chatInputField');
+    const sendMessageBtn = document.getElementById('sendMessageBtn');
+    
+    const offerPrice = document.getElementById('offerPrice');
+    const proposeOfferBtn = document.getElementById('proposeOfferBtn');
+
+    let activeSupplier = 'CompuParts India';
+
+    // Handle sending message
+    sendMessageBtn.addEventListener('click', sendUserMessage);
+    chatInputField.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') sendUserMessage();
+    });
+
+    function sendUserMessage() {
+      const msg = chatInputField.value.trim();
+      if(!msg) return;
+
+      appendBubble(msg, 'sent');
+      chatInputField.value = '';
+
+      // Trigger automatic simulated STOMP websocket supplier response
+      setTimeout(simulateSupplierResponse, 1500);
+    }
+
+    function proposeCounter() {
+      const price = offerPrice.value.trim();
+      if(!price) return;
+      
+      const proposalMessage = `📢 COUNTER PROPOSAL OFFER: ₹${parseFloat(price).toLocaleString('en-IN')} per unit (Ex-GST) | Term: Net 30.`;
+      appendBubble(proposalMessage, 'sent');
+
+      setTimeout(simulateSupplierCounterResponse, 1800);
+    }
+
+    proposeOfferBtn.addEventListener('click', proposeCounter);
+
+    function appendBubble(text, direction) {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-bubble ${direction}`;
+      
+      const date = new Date();
+      let hours = date.getHours();
+      let minutes = date.getMinutes();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12; // 0 should be 12
+      minutes = minutes < 10 ? '0'+minutes : minutes;
+      const strTime = hours + ':' + minutes + ' ' + ampm;
+
+      bubble.innerHTML = `${text}<div class="chat-time">${strTime}</div>`;
+      chatMessagesArea.appendChild(bubble);
+      
+      // Auto scroll to bottom
+      chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
+    }
+
+    function simulateSupplierResponse() {
+      const supplierResponses = [
+        "Let me run this past our warehouse management team to verify product allocations and logistics capacity. I'll get back to you in a moment.",
+        "We can agree to those delivery terms if the order is confirmed by tomorrow evening. We have high interest for the Core i9 stock right now.",
+        "Understood. If you place the order now, we can schedule the shipment delivery for Wednesday morning."
+      ];
+      const randMsg = supplierResponses[Math.floor(Math.random() * supplierResponses.length)];
+      appendBubble(randMsg, 'received');
+    }
+
+    function simulateSupplierCounterResponse() {
+      const price = parseFloat(offerPrice.value);
+      if(price < 43000) {
+        appendBubble("We can't go that low for 100 units. Sourcing margins are narrow. The absolute best we can do is ₹43,400 with Net 30, or ₹43,200 if you can settle with Net 15.", "received");
+      } else {
+        appendBubble(`That counter offer of ₹${price.toLocaleString('en-IN')} is acceptable. Please select and accept our updated quote under the RFQ Comparison page so we can dispatch the order.`, "received");
+      }
+    }
+
+    function switchThread(supplier, rfq, item) {
+      document.querySelectorAll('.chat-contact').forEach(contact => {
+        contact.classList.remove('active');
+      });
+      event.currentTarget.classList.add('active');
+
+      activeSupplier = supplier;
+      document.getElementById('chattingWithTitle').textContent = supplier + ' Pvt. Ltd.';
+      document.getElementById('chattingAboutTitle').textContent = `Active negotiation on ${rfq} (${item})`;
+      document.getElementById('panelRfqId').textContent = rfq;
+      document.getElementById('panelRfqProduct').textContent = item + ' Bulk Sourcing';
+
+      // Clear and reload messages based on selected thread
+      chatMessagesArea.innerHTML = '';
+      if(supplier.includes('CompuParts')) {
+        chatMessagesArea.innerHTML = `
+          <div class="chat-bubble received">
+            Hello, thanks for inviting us to submit a bid on RFQ-2026-004. We've quoted ₹43,500 per unit for 100 CPUs.
+            <div class="chat-time">10:45 AM</div>
+          </div>
+          <div class="chat-bubble sent">
+            Hi, thank you for your bid. Our target was ₹44,000, but we want to know if you can offer Net 45 payment terms instead of Net 30 for this bulk quantity.
+            <div class="chat-time">10:52 AM</div>
+          </div>
+          <div class="chat-bubble received">
+            For 100 units, Net 30 is our maximum standard credit limit. However, we could extend to Net 45 if we can adjust the unit price slightly to ₹43,800.
+            <div class="chat-time">11:05 AM</div>
+          </div>
+        `;
+      } else if (supplier.includes('MicroHard')) {
+        chatMessagesArea.innerHTML = `
+          <div class="chat-bubble received">
+            Hi procurement team, we have submitted our bid at ₹44,000 with 3 days delivery turnaround. Let us know if this works.
+            <div class="chat-time">Yesterday</div>
+          </div>
+          <div class="chat-bubble sent">
+            We require Net 30 terms. Your bid indicates Net 15. Can you accommodate?
+            <div class="chat-time">Yesterday</div>
+          </div>
+          <div class="chat-bubble received">
+            Let us double check with accounting. If approved, we will update the quote parameters.
+            <div class="chat-time">Yesterday</div>
+          </div>
+        `;
+      } else {
+        chatMessagesArea.innerHTML = `
+          <div class="chat-bubble received">
+            Initial bid submitted of ₹44,800 per unit. Direct stock from distributor.
+            <div class="chat-time">2 Days Ago</div>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

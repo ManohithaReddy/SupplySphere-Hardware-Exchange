@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &amp; Tracking Center — TechSupply Hub</title>
+  <meta name="description" content="Track procurement orders, view logistics shipping status, and download tax invoices.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .order-tracker-card {
+      margin-bottom: 24px;
+    }
+    
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .invoice-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 40px;
+      position: relative;
+    }
+    
+    /* Invoice Layout */
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .invoice-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .invoice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+    .invoice-table th, .invoice-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.929rem;
+    }
+    .invoice-table th {
+      background: var(--bg);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.786rem;
+      color: var(--text-muted);
+    }
+    .invoice-summary {
+      width: 320px;
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.929rem;
+    }
+    .invoice-summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex items-center justify-between">
+      <span>India's Leading B2B Hardware Procurement Platform</span>
+      <div class="flex items-center gap-16">
+        <span id="roleLabel" class="badge badge-primary">Buyer Mode</span>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Tech<span>Supply</span> Hub</a>
+      <div class="nav-links">
+        <a href="products.html">Products</a>
+        <a href="rfq-management.html">RFQs</a>
+        <a href="orders.html" class="active">Orders</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <a href="rfq-create.html" class="btn btn-accent btn-sm">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Orders Tracking</span>
+      </div>
+      <h1 class="page-title">Procurement Order &amp; Tracking Center</h1>
+      <p class="text-muted" style="margin-top: 4px;">Monitor order status transitions, view carrier delivery dispatches, and download GSTIN invoices.</p>
+    </div>
+  </header>
+
+  <!-- Order Track Container -->
+  <div class="container" style="margin-bottom: 64px;">
+    <!-- Active Selected Order Tracking Progress -->
+    <div class="card card-padded order-tracker-card" id="trackerSection">
+      <div class="flex justify-between items-center" style="margin-bottom: 16px;">
+        <div>
+          <span class="text-xs text-muted block">Active Tracker Sourcing</span>
+          <h3 id="trackingOrderIdHeader" style="margin: 0;">Order #ORD-2026-8940</h3>
+        </div>
+        <div>
+          <span id="trackingCarrierBadge" class="badge badge-info">BlueDart Express: BLD-8874-9980</span>
+        </div>
+      </div>
+      
+      <!-- Stepper Progress Tracker -->
+      <div class="order-tracker">
+        <div class="tracker-step completed" id="step_pending">
+          <div class="tracker-dot">1</div>
+          <div class="tracker-label">PENDING</div>
+        </div>
+        <div class="tracker-step completed" id="step_confirmed">
+          <div class="tracker-dot">2</div>
+          <div class="tracker-label">CONFIRMED</div>
+        </div>
+        <div class="tracker-step active" id="step_packed">
+          <div class="tracker-dot">3</div>
+          <div class="tracker-label">PACKED</div>
+        </div>
+        <div class="tracker-step" id="step_shipped">
+          <div class="tracker-dot">4</div>
+          <div class="tracker-label">SHIPPED</div>
+        </div>
+        <div class="tracker-step" id="step_delivered">
+          <div class="tracker-dot">5</div>
+          <div class="tracker-label">DELIVERED</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center" style="margin-top: 24px; background:var(--bg); border:1px solid var(--border); padding:12px 20px; border-radius:var(--radius);">
+        <div class="text-sm">
+          <span class="font-bold text-secondary">Current Status:</span> <span id="currentStatusDesc" style="color:var(--primary); font-weight:600;">Hardware parts are packed in warehouse. Awaiting BlueDart courier pickup.</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="viewInvoiceBtn">View GST Invoice</button>
+      </div>
+    </div>
+
+    <!-- Orders Sourcing List Table -->
+    <h3 style="margin-bottom: 16px;">Procurement Orders History</h3>
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Supplier / Vendor</th>
+              <th>Placed Date</th>
+              <th>Base Amount</th>
+              <th>Total (inc 18% GST)</th>
+              <th>Status</th>
+              <th>Action Details</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- GST Invoice Modal Overlay -->
+  <div class="modal-overlay" id="invoiceModalOverlay">
+    <div class="invoice-modal">
+      <button onclick="closeInvoice()" class="btn btn-outline btn-sm" style="position:absolute; top:20px; right:20px; padding:6px 10px;">Close Modal &times;</button>
+      
+      <div class="invoice-header">
+        <div>
+          <div class="invoice-title">INVOICE</div>
+          <div class="text-sm text-muted" style="margin-top: 4px;">Original Tax Sourcing Document</div>
+        </div>
+        <div class="text-right">
+          <div class="logo" style="margin-bottom:8px; justify-content: flex-end;">Tech<span>Supply</span> Hub</div>
+          <div class="text-xs text-secondary">invoice@techsupplyhub.com</div>
+          <div class="text-xs text-secondary">CIN: U72200MH2019PTC123456</div>
+        </div>
+      </div>
+
+      <div class="invoice-grid">
+        <div>
+          <h4 style="margin-bottom: 8px; color:var(--primary);">ISSUED BY (SUPPLIER)</h4>
+          <div class="font-bold text-secondary" id="invSupplierName">CompuParts India Pvt. Ltd.</div>
+          <div class="text-sm text-muted" style="margin-top:4px; line-height:1.5;">
+            Plot 45, Indiranagar Corporate Parks,<br>
+            Bengaluru, Karnataka - 560038<br>
+            <strong>GSTIN:</strong> 29AAACC1234Q1ZS
+          </div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 8px; color:var(--primary);">BILLED TO (BUYER)</h4>
+          <div class="font-bold text-secondary">Infosys Technologies Ltd.</div>
+          <div class="text-sm text-muted" style="margin-top:4px; line-height:1.5;">
+            Warehouse B2, Electronic City, Phase 1,<br>
+            Bengaluru, Karnataka - 560100<br>
+            <strong>GSTIN:</strong> 29AAACI9876D1ZS
+          </div>
+        </div>
+      </div>
+
+      <div class="invoice-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; background:var(--bg); padding:16px; border-radius:var(--radius);">
+        <div>
+          <div class="text-xs text-muted">Invoice Number</div>
+          <div class="font-bold text-secondary" id="invNumber">INV-2026-9840</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted">Invoice Date</div>
+          <div class="font-bold text-secondary">08-Jun-2026</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted">Payment Method</div>
+          <div class="font-bold text-secondary">Net 30 Sourcing Accounts</div>
+        </div>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Item Sourced</th>
+            <th>HSN Code</th>
+            <th class="text-right">Qty</th>
+            <th class="text-right">Unit Price</th>
+            <th class="text-right">GST Rate</th>
+            <th class="text-right">Net Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="font-bold text-secondary" id="invItemName">Intel Core i9-14900K Desktop CPU (Tray Bulk)</div>
+              <div class="text-xs text-muted">LGA1700 Core i9 Series</div>
+            </td>
+            <td>84733020</td>
+            <td class="text-right" id="invQty">100</td>
+            <td class="text-right" id="invUnitPrice">₹43,500</td>
+            <td class="text-right">18%</td>
+            <td class="text-right font-semibold" id="invNetAmount">₹43,50,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="invoice-summary">
+        <div class="invoice-summary-row text-secondary">
+          <span>Net Sourcing Subtotal:</span>
+          <span id="invSummarySubtotal">₹43,50,000</span>
+        </div>
+        <div class="invoice-summary-row text-secondary">
+          <span>Central GST (CGST 9%):</span>
+          <span id="invSummaryCgst">₹3,91,500</span>
+        </div>
+        <div class="invoice-summary-row text-secondary">
+          <span>State GST (SGST 9%):</span>
+          <span id="invSummarySgst">₹3,91,500</span>
+        </div>
+        <hr style="border:none; border-top:1.5px solid var(--primary); margin: 4px 0;">
+        <div class="invoice-summary-row font-bold text-lg text-primary">
+          <span>Total Payable (INR):</span>
+          <span id="invSummaryTotal">₹51,33,000</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 48px; border-top: 1px solid var(--border); padding-top:20px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="text-xs text-muted">Generated electronically under the rule of CGST/SGST Rules 2017. No signature required.</span>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">Print Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p>© 2026 TechSupply Hub. All rights reserved. GSTIN: 27AABCT1234F1Z5 | CIN: U72200MH2019PTC123456</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const ordersTableBody = document.getElementById('ordersTableBody');
+    const invoiceModalOverlay = document.getElementById('invoiceModalOverlay');
+    const viewInvoiceBtn = document.getElementById('viewInvoiceBtn');
+    
+    // Default mock list
+    let ordersList = [
+      { id: 'ORD-2026-8940', supplier: 'CompuParts India Pvt. Ltd.', item: 'Intel Core i9-14900K Bulk', qty: 100, unitPrice: 43500, date: '08-Jun-2026', status: 'PACKED', carrier: 'BlueDart Express', trackNum: 'BLD-8874-9980', statusDesc: 'Hardware parts are packed in warehouse. Awaiting BlueDart courier pickup.' },
+      { id: 'ORD-2026-8932', supplier: 'MicroHard Technologies', item: 'ASUS ROG Strix GeForce RTX 4080', qty: 20, unitPrice: 105000, date: '04-Jun-2026', status: 'DELIVERED', carrier: 'DHL Express', trackNum: 'DHL-9844-1299', statusDesc: 'Shipment delivered to warehouse B2. Accepted by store manager.' },
+      { id: 'ORD-2026-8910', supplier: 'NetSwitch Solutions', item: 'Cisco Catalyst 9300 Switch', qty: 5, unitPrice: 340000, date: '29-May-2026', status: 'SHIPPED', carrier: 'Delhivery B2B', trackNum: 'DEL-3420-5690', statusDesc: 'In transit at Bengaluru hub. Estimated delivery tomorrow morning.' }
+    ];
+
+    let activeOrderIndex = 0;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Check if there is a recently accepted quotation in localStorage!
+      const lastAcceptedSupplier = localStorage.getItem('lastAcceptedSupplier');
+      const lastAcceptedPrice = localStorage.getItem('lastAcceptedPrice');
+
+      if (lastAcceptedSupplier && lastAcceptedPrice) {
+        const customPrice = parseInt(lastAcceptedPrice);
+        const unitCost = customPrice / 100;
+        
+        // Remove existing ORD-2026-8940 or update it to represent the accepted quote!
+        ordersList[0] = {
+          id: 'ORD-2026-8940',
+          supplier: lastAcceptedSupplier,
+          item: 'Intel Core i9-14900K Bulk',
+          qty: 100,
+          unitPrice: unitCost,
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-'),
+          status: 'PENDING',
+          carrier: 'Awaiting Dispatch',
+          trackNum: 'Pending Assignment',
+          statusDesc: 'Order placed successfully from accepted quote. Supplier is verifying warehouse inventories.'
+        };
+      }
+
+      renderOrdersTable();
+      updateTrackerView(ordersList[0]);
+
+      viewInvoiceBtn.addEventListener('click', openInvoice);
+    });
+
+    function renderOrdersTable() {
+      ordersTableBody.innerHTML = ordersList.map((ord, idx) => {
+        const subtotal = ord.qty * ord.unitPrice;
+        const totalIncGst = Math.round(subtotal * 1.18);
+        
+        let statusBadge = 'badge-warning';
+        if (ord.status === 'DELIVERED') statusBadge = 'badge-success';
+        if (ord.status === 'SHIPPED') statusBadge = 'badge-info';
+        if (ord.status === 'CANCELLED') statusBadge = 'badge-danger';
+        if (ord.status === 'PACKED') statusBadge = 'badge-warning';
+
+        return `
+          <tr style="cursor:pointer;" onclick="selectOrder(${idx})">
+            <td class="font-bold">${ord.id}</td>
+            <td class="font-medium text-primary">${ord.supplier}</td>
+            <td>${ord.date}</td>
+            <td>₹${subtotal.toLocaleString('en-IN')}</td>
+            <td class="font-bold text-secondary">₹${totalIncGst.toLocaleString('en-IN')}</td>
+            <td><span class="badge ${statusBadge}">${ord.status}</span></td>
+            <td><button class="btn btn-outline btn-sm" onclick="selectOrder(${idx}); event.stopPropagation();">Track</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function selectOrder(idx) {
+      activeOrderIndex = idx;
+      updateTrackerView(ordersList[idx]);
+    }
+
+    function updateTrackerView(ord) {
+      document.getElementById('trackingOrderIdHeader').textContent = `Order #${ord.id}`;
+      document.getElementById('trackingCarrierBadge').textContent = `${ord.carrier}: ${ord.trackNum}`;
+      document.getElementById('currentStatusDesc').textContent = ord.statusDesc;
+
+      // Reset steps
+      const steps = ['pending', 'confirmed', 'packed', 'shipped', 'delivered'];
+      const currentStatusLower = ord.status.toLowerCase();
+      
+      const statusRank = {
+        pending: 1,
+        confirmed: 2,
+        packed: 3,
+        shipped: 4,
+        delivered: 5
+      };
+
+      const activeRank = statusRank[currentStatusLower] || 1;
+
+      steps.forEach((step, idx) => {
+        const stepNum = idx + 1;
+        const elem = document.getElementById(`step_${step}`);
+        if(stepNum < activeRank) {
+          elem.className = 'tracker-step completed';
+        } else if(stepNum === activeRank) {
+          elem.className = 'tracker-step active';
+        } else {
+          elem.className = 'tracker-step';
+        }
+      });
+      
+      // Populate Modal Invoice values
+      document.getElementById('invSupplierName').textContent = ord.supplier;
+      document.getElementById('invNumber').textContent = `INV-2026-${ord.id.split('-')[2]}`;
+      document.getElementById('invItemName').textContent = `${ord.item} (Tray Sourcing Pack)`;
+      document.getElementById('invQty').textContent = ord.qty;
+      document.getElementById('invUnitPrice').textContent = '₹' + ord.unitPrice.toLocaleString('en-IN');
+      
+      const subtotal = ord.qty * ord.unitPrice;
+      const cgst = Math.round(subtotal * 0.09);
+      const sgst = Math.round(subtotal * 0.09);
+      const total = subtotal + cgst + sgst;
+
+      document.getElementById('invNetAmount').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('invSummarySubtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('invSummaryCgst').textContent = '₹' + cgst.toLocaleString('en-IN');
+      document.getElementById('invSummarySgst').textContent = '₹' + sgst.toLocaleString('en-IN');
+      document.getElementById('invSummaryTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+
+    function openInvoice() {
+      invoiceModalOverlay.classList.add('active');
+    }
+
+    function closeInvoice() {
+      invoiceModalOverlay.classList.remove('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFQ Sourcing Comparison — TechSupply Hub</title>
+  <meta name="description" content="Compare incoming quotation bids side-by-side for active hardware procurement.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex items-center justify-between">
+      <span>India's Leading B2B Hardware Procurement Platform</span>
+      <div>
+        <a href="dashboard.html">Go to Dashboard</a>
+        <a href="rfq-management.html">Back to RFQs</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">Tech<span>Supply</span> Hub</a>
+      <div class="nav-links">
+        <a href="products.html">Products</a>
+        <a href="rfq-management.html" class="active">RFQs</a>
+        <a href="orders.html">Orders</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <a href="rfq-create.html" class="btn btn-accent btn-sm">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="rfq-management.html">RFQs</a> / <span id="rfqBreadcrumbId">RFQ-2026-004</span>
+      </div>
+      <h1 class="page-title">RFQ Sourcing Bid Comparison</h1>
+      <p class="text-muted" style="margin-top: 4px;">Compare incoming quotation bids side-by-side. Accepting a quotation automatically creates a pending order contract.</p>
+    </div>
+  </header>
+
+  <!-- Main Sourcing comparison panel -->
+  <div class="container">
+    <div class="comparison-grid">
+      <!-- Left side: Original RFQ Specifications -->
+      <div>
+        <div class="card card-padded" style="margin-bottom: 20px;">
+          <h3 style="margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">RFQ Details</h3>
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.929rem;">
+            <div>
+              <div class="text-muted text-xs">RFQ Reference</div>
+              <div class="font-bold" id="rfqIdDisplay">RFQ-2026-004</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">Product Sourced</div>
+              <div class="font-semibold text-secondary">Intel Core i9-14900K Bulk</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">Required Volume</div>
+              <div class="font-semibold text-secondary">100 Units</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">Target Price (Unit)</div>
+              <div class="font-semibold text-secondary">₹44,000</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">Total Sourcing Cap</div>
+              <div class="font-semibold text-secondary">₹44,00,000</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">Required Deadline</div>
+              <div class="font-semibold text-secondary">25-Jun-2026</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">Payment Sourcing Option</div>
+              <div class="font-semibold text-secondary">Net 30 Days</div>
+            </div>
+            <div>
+              <div class="text-muted text-xs">GST Registration</div>
+              <div class="font-semibold text-secondary">29AAACI9876D1ZS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Quotation Comparison Table -->
+      <div>
+        <div class="card card-padded">
+          <div class="flex justify-between items-center" style="margin-bottom: 20px;">
+            <h3 style="margin: 0;">Received Quotation Dashboard</h3>
+            <span class="badge badge-success font-semibold">6 quotes received</span>
+          </div>
+
+          <div class="comparison-table table-wrapper" style="margin-bottom: 24px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vendor &amp; Rating</th>
+                  <th>Unit Cost (INR)</th>
+                  <th>Total Cost (ex GST)</th>
+                  <th>Total Cost (inc 18% GST)</th>
+                  <th>Delivery Days</th>
+                  <th>Payment Terms Offered</th>
+                  <th>Award Criteria</th>
+                  <th style="text-align: right;">Purchase Sourcing Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="best">
+                  <td>
+                    <div class="font-semibold text-primary">CompuParts India Pvt. Ltd.</div>
+                    <div class="text-xs text-muted">⭐ 4.7 (9,800 orders)</div>
+                  </td>
+                  <td class="font-bold highlight-cell text-secondary">₹43,500</td>
+                  <td class="font-semibold text-secondary">₹43,50,000</td>
+                  <td class="font-semibold text-secondary">₹51,33,000</td>
+                  <td class="font-semibold text-secondary">4 days</td>
+                  <td>Net 30 Days</td>
+                  <td><span class="badge badge-success">🏆 Lowest Bid</span></td>
+                  <td style="text-align: right;">
+                    <div class="comparison-actions" style="justify-content: flex-end;">
+                      <button class="btn btn-success btn-sm" onclick="acceptQuote('CompuParts India Pvt. Ltd.', 43500)">Accept</button>
+                      <a href="negotiation-chat.html" class="btn btn-outline btn-sm">Chat</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="font-semibold text-primary">MicroHard Technologies</div>
+                    <div class="text-xs text-muted">⭐ 4.8 (12,400 orders)</div>
+                  </td>
+                  <td class="font-semibold text-secondary">₹44,000</td>
+                  <td class="font-semibold text-secondary">₹44,00,000</td>
+                  <td class="font-semibold text-secondary">₹51,92,000</td>
+                  <td class="font-semibold text-secondary">3 days</td>
+                  <td>Net 15 Days</td>
+                  <td><span class="badge badge-info">⚡ Fastest Transit</span></td>
+                  <td style="text-align: right;">
+                    <div class="comparison-actions" style="justify-content: flex-end;">
+                      <button class="btn btn-success btn-sm" onclick="acceptQuote('MicroHard Technologies', 44000)">Accept</button>
+                      <a href="negotiation-chat.html" class="btn btn-outline btn-sm">Chat</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="font-semibold text-primary">TechWave Hardware Co.</div>
+                    <div class="text-xs text-muted">⭐ 4.8 (8,900 orders)</div>
+                  </td>
+                  <td class="font-semibold text-secondary">₹44,800</td>
+                  <td class="font-semibold text-secondary">₹44,80,000</td>
+                  <td class="font-semibold text-secondary">₹52,86,400</td>
+                  <td class="font-semibold text-secondary">5 days</td>
+                  <td>Net 30 Days</td>
+                  <td><span class="badge badge-gray">Neutral</span></td>
+                  <td style="text-align: right;">
+                    <div class="comparison-actions" style="justify-content: flex-end;">
+                      <button class="btn btn-success btn-sm" onclick="acceptQuote('TechWave Hardware Co.', 44800)">Accept</button>
+                      <a href="negotiation-chat.html" class="btn btn-outline btn-sm">Chat</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="font-semibold text-primary">Silicon Star Enterprises</div>
+                    <div class="text-xs text-muted">⭐ 4.5 (6,100 orders)</div>
+                  </td>
+                  <td class="font-semibold text-secondary">₹45,200</td>
+                  <td class="font-semibold text-secondary">₹45,20,000</td>
+                  <td class="font-semibold text-secondary">₹53,33,600</td>
+                  <td class="font-semibold text-secondary">6 days</td>
+                  <td>Net 45 Days</td>
+                  <td><span class="badge badge-gray">Neutral</span></td>
+                  <td style="text-align: right;">
+                    <div class="comparison-actions" style="justify-content: flex-end;">
+                      <button class="btn btn-success btn-sm" onclick="acceptQuote('Silicon Star Enterprises', 45200)">Accept</button>
+                      <a href="negotiation-chat.html" class="btn btn-outline btn-sm">Chat</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div style="background:var(--bg); border:1px solid var(--border); padding:16px; border-radius:var(--radius);">
+            <h4 style="margin-bottom: 8px;">💡 Procurement Rule Engine Tip</h4>
+            <p class="text-sm text-secondary" style="line-height: 1.6;">Accepting a supplier's bid will automatically reject all other 5 quotations. An Order and a PDF Invoice containing standard 18% GST will be created immediately under the name of the selected supplier.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" style="position:fixed; bottom:24px; right:24px; background:var(--success); color:#fff; padding:12px 24px; border-radius:var(--radius); box-shadow:var(--shadow-lg); font-weight:600; display:none; z-index:1000;">
+    <!-- Filled Dynamically -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <p>© 2026 TechSupply Hub. All rights reserved. GSTIN: 27AABCT1234F1Z5 | CIN: U72200MH2019PTC123456</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pick up query param RFQ id if present
+      const urlParams = new URLSearchParams(window.location.search);
+      const rfqId = urlParams.get('id');
+      if (rfqId) {
+        document.getElementById('rfqBreadcrumbId').textContent = rfqId;
+        document.getElementById('rfqIdDisplay').textContent = rfqId;
+      }
+    });
+
+    function acceptQuote(supplierName, unitCost) {
+      if(confirm('Are you sure you want to accept the quotation from ' + supplierName + ' at ₹' + unitCost.toLocaleString('en-IN') + ' per unit? All other bids will be auto-rejected.')) {
+        
+        // Save Accepted Sourcing Info for Orders page to consume dynamically!
+        localStorage.setItem('lastAcceptedSupplier', supplierName);
+        localStorage.setItem('lastAcceptedPrice', unitCost * 100); // 100 units
+        
+        const toast = document.getElementById('toast');
+        toast.textContent = '✅ Quotation Accepted! Creating Order and PDF Invoice...';
+        toast.style.display = 'block';
+
+        setTimeout(() => {
+          window.location.href = 'orders.html';
+        }, 1500);
+      }
+    }
+  </script>
+</body>
+</html>
